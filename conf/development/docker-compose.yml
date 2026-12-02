@@ -1,36 +1,33 @@
 services:
   frontend:
-    image: node:20-alpine
+    image: node:26.13.1-alpine3.23
     container_name: ${CONTAINER_NAME}_frontend
     working_dir: /app
     volumes:
       - ${ROOT_PATH}${FRONTEND_LOCAL_PATH}:/app
       - /app/node_modules
-    command: >
-      sh -c "npm install && npm run dev -- --host 0.0.0.0 --port ${FRONTEND_PORT_CONTAINER}"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     ports:
       - "${FRONTEND_PORT_LOCAL}:${FRONTEND_PORT_CONTAINER}"
-    environment:
-      - VITE_PROXY_TARGET=http://${BACKEND_SERVICE_NAME}:${BACKEND_PORT_CONTAINER}
-    depends_on:
-      - ${BACKEND_SERVICE_NAME}
     networks:
       - app_net
 
   backend:
-    image: node:20-alpine
+    image: node:26.13.1-alpine3.23
     container_name: ${CONTAINER_NAME}_backend
     working_dir: /app
     volumes:
       - ${ROOT_PATH}${BACKEND_LOCAL_PATH}:/app
       - /app/node_modules
-    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port ${BACKEND_PORT_CONTAINER}"
+    command: sh -c "npm install && npm run dev"
     ports:
       - "${BACKEND_PORT_LOCAL}:${BACKEND_PORT_CONTAINER}"
     environment:
-      - FRONT_URL=http://localhost:${FRONTEND_PORT_LOCAL}
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
     depends_on:
-      - ${DB_SERVICE_NAME}
+      - db
     networks:
       - app_net
 
@@ -51,12 +48,34 @@ services:
     networks:
       - app_net
   
-  adminer:
-    image: adminer
-    container_name: ${CONTAINER_NAME}_adminer
-    restart: 'no'
-    ports:
-      - ${PORT_GESTOR}:8080
+  # adminer:
+  #   image: adminer
+  #   container_name: ${CONTAINER_NAME}_adminer
+  #   restart: 'no'
+  #   ports:
+  #     - ${PORT_GESTOR}:8080
+  #   networks:
+  #     - app_net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: ${CONTAINER_NAME}_caddy
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - app_net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: ${CONTAINER_NAME}_cloudflared
+    restart: unless-stopped
+    command: tunnel --protocol http2 --url http://caddy:80
+    depends_on:
+      - caddy
     networks:
       - app_net
 

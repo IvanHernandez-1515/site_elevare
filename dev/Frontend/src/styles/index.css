@@ -20,6 +20,7 @@
     --color-elevare-border: #E2E8F0;
 
     --color-elevare-primary-soft: #DBEAFE;
+    --color-elevare-primary-medium: #BFDBFE;
     --color-elevare-accent-soft: #CCFBF1;
 
     --color-elevare-problem: #E11D48;
@@ -86,21 +87,21 @@
     Iconos SVG con mask
     Permite cambiar color con text-* y dark:text-*
     ========================= */
- .icon-mask {
-    display: inline-block;
-    flex-shrink: 0;
-    background-color: currentColor;
+    .icon-mask {
+        display: inline-block;
+        flex-shrink: 0;
+        background-color: currentColor;
 
-    mask-image: var(--icon-url);
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: contain;
+        mask-image: var(--icon-url);
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
 
-    -webkit-mask-image: var(--icon-url);
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    -webkit-mask-size: contain;
-}
+        -webkit-mask-image: var(--icon-url);
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        -webkit-mask-size: contain;
+    }
 
     /* =========================
        Offcanvas

@@ -10,5 +10,5 @@ initPool(config); //inicializa dbObject
 const app = CreateApp();
 
 app.listen(config.port, config.host, () => {
-  console.log(`✅ Servidor corriendo en http://${config.host}:${config.port} url front:${config.frontUrl}`);
+  console.log(`✅ Servidor corriendo en http://${config.host}:${config.port}`);
 });

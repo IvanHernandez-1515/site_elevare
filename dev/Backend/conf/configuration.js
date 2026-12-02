@@ -9,15 +9,12 @@ class AppConfig {
     this.port = 3000;
     this.debug = true;
 
-    /** Externos */
-    this.frontUrl = process.env.FRONT_URL
-
     /** Base de datos */
     this.dbType = 'mysql';
     this.dbHost = 'db';
-    this.dbUser = 'devuser';
-    this.dbPassword = 'devpass';
-    this.dbName = 'site_elevare_db';
+    this.dbUser = process.env.DB_USER;
+    this.dbPassword = process.env.DB_PASSWORD;
+    this.dbName = process.env.DB_NAME;
     this.dbPort = 3306;
     this.dbPrefix = 'pbeo7_';
 
